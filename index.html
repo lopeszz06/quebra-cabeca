@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Quebra-Cabeça</title>
+<style>
+  body {
+    background: #111;
+    color: #fff;
+    text-align: center;
+    font-family: Arial;
+  }
+
+  h1 {
+    margin-top: 20px;
+  }
+
+  #tabuleiro {
+    width: 300px;
+    height: 300px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  .peca {
+    background: #00c853;
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .vazio {
+    background: #222;
+    cursor: default;
+  }
+
+  button {
+    padding: 10px 20px;
+    background: #00c853;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🧩 Quebra-Cabeça</h1>
+
+<div id="tabuleiro"></div>
+
+<button onclick="embaralhar()">Embaralhar</button>
+
+<script>
+let pecas = [1,2,3,4,5,6,7,8,""];
+
+function criarTabuleiro() {
+  let tabuleiro = document.getElementById("tabuleiro");
+  tabuleiro.innerHTML = "";
+
+  pecas.forEach((num, index) => {
+    let div = document.createElement("div");
+    div.className = "peca";
+    
+    if(num === "") {
+      div.classList.add("vazio");
+    } else {
+      div.innerText = num;
+      div.onclick = () => mover(index);
+    }
+
+    tabuleiro.appendChild(div);
+  });
+}
+
+function mover(index) {
+  let vazio = pecas.indexOf("");
+
+  let movimentos = [
+    vazio - 1,
+    vazio + 1,
+    vazio - 3,
+    vazio + 3
+  ];
+
+  if(movimentos.includes(index)) {
+    [pecas[vazio], pecas[index]] = [pecas[index], pecas[vazio]];
+    criarTabuleiro();
+    verificarVitoria();
+  }
+}
+
+function embaralhar() {
+  for(let i = 0; i < 50; i++) {
+    let rand = Math.floor(Math.random() * 9);
+    mover(rand);
+  }
+}
+
+function verificarVitoria() {
+  let correto = [1,2,3,4,5,6,7,8,""];
+  if(JSON.stringify(pecas) === JSON.stringify(correto)) {
+    setTimeout(() => alert("Você venceu! 🏆"), 100);
+  }
+}
+
+criarTabuleiro();
+</script>
+
+</body>
+</html>
